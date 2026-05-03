@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Password</title>
+    <link rel="stylesheet" href="{% static 'css/student/change_pass.css' %}">
+</head>
+<body>
+    <div class="main">
+        <h2>Change Password</h2>
+        {% if error %}
+            <p style="color: red;">{{error}}</p>
+        {% endif %}
+        <div class="cp">
+        <form method="post">
+            {% csrf_token %}
+           <label>Current Password <input type="text" value="{{account.password}}" readonly></label>
+           <label> New Password <input type="password" name="password" required></label>
+           <label>Confirm Password <input type="password" name="cpassword" required></label>
+           <input type="submit" value="Save Password">
+        </form>
+        </div>
+          <a href="{% url 'profile'  %}">Profile</a>
+    </div>
+</body>
+</html>

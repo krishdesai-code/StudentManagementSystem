@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add new Message</title>
+    <link rel="stylesheet" href="{% static 'css/messages/add_message.css' %}">
+</head>
+<body>
+    <div class="main">
+        <h2>Send New Message </h2>
+        <div class="messages">
+            <form method="post">
+                {% csrf_token %}
+               <textarea required name="m" placeholder="Write here..." maxlength="999"></textarea>
+               <input type="submit" value="Send">
+            </form>
+        </div>
+    </div>
+</body>
+</html>

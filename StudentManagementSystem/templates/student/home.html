@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/student/home.css' %}">
+</head>
+
+<body>
+    
+    <div class="main">
+        <div class="area"><img src="{% static 'img/student/menu.png' %}" alt="menu" width="25px"></div>
+        <div class="left">
+            <div class="top">
+                <ul>
+                    <li>Subjects</li>
+                    <a href="{% url 'messages_home'  %}"><li>Messages</li></a>
+                    <a href="{% url 'profile'  %}"><li>Profile</li></a>
+                    <a href="{% url 'logout'  %}"><button id="btn">Logout</button></a>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rigth">
+            <div class="rs">
+                <h2>Your Subjects</h2>
+                <ul>
+                    <li>Science</li>
+                    <li>Maths</li>
+                    <li>Social Science</li>
+                    <li>English</li>
+                    <li>Hindi</li>
+                </ul>
+            </div>
+            <div class="rs">
+                <h2>Your Subjects</h2>
+                <ul>
+                    <li>Science</li>
+                    <li>Maths</li>
+                    <li>Social Science</li>
+                    <li>English</li>
+                    <li>Hindi</li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+</body>
+
+</html>

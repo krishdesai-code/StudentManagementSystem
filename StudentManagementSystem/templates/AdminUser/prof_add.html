@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Professor</title>
+</head>
+<body>
+    <div class="main">
+        <div class="form">
+            <form method="post">
+                {% csrf_token %}
+                <label>Name : <input type="text" name="pn"></label>
+                <label>Email : <input type="email" name="email"></label>
+                <label>Department : 
+                    <select name="dept">
+                        <option>-----</option>
+                        <option value="SCI">Science</option>
+                        <option value="COM">Commerce</option>
+                        <option value="ART">Atrs</option>
+                    </select>
+                </label>
+                <label>MobileNo :<input type="text" name="mn"></label>
+                <input type="submit" value="Save">
+            </form>
+        </div>
+    </div>
+</body>
+</html>

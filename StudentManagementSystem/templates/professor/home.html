@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/professor/home.css' %}">
+</head>
+
+<body>    
+    <div class="main">
+        <div class="area"><img src="{% static 'img/professor/menu.png' %}" width="25px"></div>
+        <div class="left">
+            <div class="top">
+                <ul>
+                    <a href="{% url 'students'  %}"><li>Student</li></a>
+                    <a href="{% url 'messages_home'  %}"><li>Messages</li></a>
+                    <li>Profile</li>
+                    <a href="{% url 'logout'  %}"><button id="btn">Logout</button></a>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rigth">
+            <div class="rs">
+                <h2>Add New Student</h2>
+                <ul>
+                    <li>Name</li>
+                    <li>email</li>
+                    <li>Phone no</li>
+                    <li>Dob</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

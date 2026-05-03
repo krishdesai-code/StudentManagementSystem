@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor_Details</title>
+</head>
+<body>
+    <div class="main">
+        <a href="{% url 'prof_add'  %}">Add new professor</a>
+        <a href="{% url 'prof_search'  %}">Search Professor</a>
+        <div class="table">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Mobile No</th>
+                    <th>Account ID</th>
+                    <th>.</th>
+                </tr>
+                {% for p in professor %}      
+                <tr>
+                    <td>{{p.id}}</td>
+                    <td>{{p.name}}</td>
+                    <td>{{p.email}}</td>
+                    <td>{{p.department}}</td>
+                    <td>{{p.mobileNo}}</td>
+                    <td>{{p.account.id}}</td>
+                    <td><a href="{% url 'prof_update' p.id  %}">Update</a>| <a href="{% url 'prof_delete' p.id  %}">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

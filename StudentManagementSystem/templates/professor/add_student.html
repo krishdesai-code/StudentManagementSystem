@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Student</title>
+    <link rel="stylesheet" href="{% static 'css/professor/add_student.css' %}">
+</head>
+
+<body>
+    <div class="main">
+        <h2>Add New Student</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Student Name <input type="text" name="name" required></label>
+            <label>Email id <input type="email" name="email" required></label>
+            <label>
+                Select Your Gender : <input type="radio" id="gen" value="M" name="gender" required>Male
+                <input type="radio" id="gen" name="gender" value="F" required>Female
+                <input type="radio" id="gen" name="gender" value="O" required>Others
+            </label>
+           <label> Std : <input type="text" name="std" required></label>
+
+            <label>
+                Stream : <select name="stream" required>
+                    <option>-------</option>
+                    <option value="SCI">Science</option>
+                    <option value="COM">Commerce</option>
+                    <option value="ART">Arts</option>
+                </select>
+            </label>
+
+            <label>
+                Medium :<select name="medium" required>
+                    <option>-------</option>
+                    <option value="ENG">English</option>
+                    <option value="GUJ">Gujarati</option>
+                    <option value="HIN">Hindi</option>
+                </select>
+            </label>
+
+            <label>
+                Mobile No : <input type="text" name="mn" required>
+            </label>
+            <label>
+                <input type="date" name="dob" name="dob" required>
+            </label>
+            <input type="submit" value="Save">
+        </form>
+        <a href="{% url 'students'  %}">Go Back</a>
+    </div>
+</body>
+
+</html>

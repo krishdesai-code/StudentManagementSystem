@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Professor</title>
+</head>
+<body>
+    <h2>Search Student</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="search" placeholder="Search Professor Using Account ID" required name="pa">
+        <input type="submit" value="Search">
+    </form>
+    {% if prof %}
+        <div class="d">
+            <p><strong>Username : </strong>{{prof.username}}</p>
+            <p><strong>Password : </strong>{{prof.password}}</p>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{error}}</p>
+    {% endif %}
+
+    <a href="{% url 'professor'  %}">Go Back</a>
+
+</body>
+</html>

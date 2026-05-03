@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update</title>
+    <link rel="stylesheet" href="{% static 'css/professor/student_update.css' %}">
+</head>
+
+<body>
+    <div class="main">
+        <h2>Update Details</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label> RollNo : <input type="number" name="rn" value="{{student.rollno}}" readonly></label>
+            <label>Student Name :<input type="text" name="name" value="{{student.name}}"></label>
+            <label>Email :<input type="email" name="email" value="{{student.email}}"></label>
+
+            <label> Select your gender :
+            <input type="radio" id="ge" name="gender" value="M" {% if student.gender == 'M' %} checked {% endif %}>Male
+            <input type="radio" id="ge" name="gender" value="F" {% if student.gender == 'F' %} checked {% endif %}>Female
+            <input type="radio" id="ge" name="gender" value="O" {% if student.gender == 'O' %} checked {% endif %}>Others
+            </label>
+
+            <label>Std : <input type="text" name="std" value="{{student.std}}"></label>
+            <label> Select Your Stream :
+                <select name="stream">
+                <option value="SCI" {% if student.stream == 'SCI' %}selected{% endif %}>Science</option>
+                <option value="COM" {% if student.stream == 'COM' %}selected{% endif %}>Commerce</option>
+                <option value="ART" {% if student.stream == 'ART' %}selected{% endif %}>Arts</option>
+            </select>
+            </label>
+
+            <label> Select your Medium :
+                <select name="medium">
+                <option value="ENG" {% if student.medium == 'ENG' %}selected{% endif %}>English</option>
+                <option value="GUJ" {% if student.medium == 'GUJ' %}selected{% endif %}>Gujarati</option>
+                <option value="HIN" {% if student.medium == 'HIN' %}selected{% endif %}>Hindi</option>
+            </select></label>
+
+            <label>Mobile No :<input type="text" name="mn" value="{{student.mobile_no}}"></label>
+            <label>Date of birth : <input type="date" name="dob" value="{{student.dob|date:'Y-m-d'}}"></label>
+            <input type="submit" id="s" value="Save">
+            <a href="{% url 'students'  %}"><input type="button" value="Go back"></a>
+        </form>
+    </div>
+</body>
+
+</html>

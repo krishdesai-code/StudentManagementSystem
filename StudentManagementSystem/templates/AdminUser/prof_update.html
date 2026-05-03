@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Professor</title>
+</head>
+
+<body>
+    <div class="main">
+        <div class="form">
+            <form method="post">
+                {% csrf_token %}
+                <label>Name :<input type="text" name="name" value="{{professor.name}}"></label>
+                <label>Email <input type="email" name="email" value="{{professor.email}}"></label>
+                <label>Department :
+                    <select name="dept">
+                        <option value="SCI" {% if professor.department == 'SCI' %}selected{% endif %}>Science</option>
+                        <option value="COM" {% if professor.department == 'COM' %}selected{% endif %}>Commerce</option>
+                        <option value="ART" {% if professor.department == 'ART' %}selected{% endif %}>Arts</option>
+                    </select>
+                </label>
+                <label>Mobile no :<input type="text" name="mn" value="{{professor.mobileNo}}"></label>
+                <input type="submit" value="Save">
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

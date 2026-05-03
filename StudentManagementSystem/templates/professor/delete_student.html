@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete</title>
+</head>
+<body>
+    <form method="post" action="{% url 'student_delete' student.rollno %}">
+        {% csrf_token %}
+        <button type="submit" onclick="return confirm('Are you sure you want to delete this student?');">
+            Delete
+        </button> <br><br>
+        <a href="{% url 'students'  %}" style="color: green;">Go Back</a>
+    </form>
+</body>
+</html>

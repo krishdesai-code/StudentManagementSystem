@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/adminUser/home.css' %}">
+</head>
+
+<body>
+    <div class="main">
+        <a href="{% url 'professor'  %}">
+            <div class="card">
+                <h2>Add New Professor</h2>
+                <ul>
+                    <li>All Professor's Details</li>
+                    <li>Update Professor</li>
+                    <li>Delete Professor</li>
+                    <li>Search Professor</li>
+                </ul>
+            </div>
+        </a>
+    </div>
+</body>
+
+</html>

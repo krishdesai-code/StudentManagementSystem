@@ -1,0 +1,51 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main{
+    height: 100vh;
+    width: auto;
+    background-color: whitesmoke;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h2{
+    font-size: 2rem;
+    font-family: sans-serif;
+}
+
+form{
+    height: 40vh;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-direction: column;
+}
+
+form textarea{
+    height: 40vh;
+    width: 80vh;
+    border: 1px solid grey;
+    outline: none;
+    padding: 10px;
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+form input{
+    height: 40px;
+    width: 100px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid grey;
+    background-color: green;
+    color: white;
+}
